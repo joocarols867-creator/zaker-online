@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُنَظِّم دراستي</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+      --shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 24px;
+      background: var(--card);
+      padding: 18px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Inputs */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-danger-sm {
+      background: #fee2e2;
+      color: var(--danger);
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+    .btn-danger-sm:hover { background: #fecaca; }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stat-card .value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 99px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 850px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    /* Forms */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 550px) {
+      .form-row, .form-row-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tasks List */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: #f1f5f9;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .task-item.done {
+      opacity: 0.6;
+      background: #f8fafc;
+    }
+
+    .task-item.done .task-title {
+      text-decoration: line-through;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .task-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    .task-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .priority-high { background: var(--danger); }
+    .priority-medium { background: var(--warning); }
+    .priority-low { background: var(--success); }
+
+    /* Pomodoro Timer */
+    .timer-box {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .timer-modes {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .timer-display {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 2px;
+      margin: 10px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Subjects Tags */
+    .subjects-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .subject-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .subject-chip button {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+    }
+
+    /* Weekly Schedule */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .day-col {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .day-col h3 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .schedule-item {
+      background: #fff;
+      border-right: 4px solid var(--primary);
+      padding: 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 0.83rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <header>
+    <h1>📚 مُنَظِّم دراستي الاعتمادي</h1>
+    <div class="backup-actions">
+      <button class="btn-outline" onclick="exportData()">💾 تصدير نسخة احتياطية</button>
+      <button class="btn-outline" onclick="document.getElementById('importFile').click()">📂 استيراد نسخة</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+    </div>
+  </header>
+
+  <!-- Statistics -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="label">نسبة الإنجاز الكلية</div>
+      <div class="value" id="statPercent">0%</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="label">المهام المتبقية</div>
+      <div class="value" id="statPending">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">المهام المنجزة</div>
+      <div class="value" id="statDone">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">جلسات التركيز المنجزة</div>
+      <div class="value" id="statPomodoros">0</div>
+    </div>
+  </section>
+
+  <!-- Main Grid -->
+  <div class="main-grid">
+    <!-- Left Column: Tasks -->
+    <div>
+      <div class="card">
+        <h2>📝 المهام والواجبات الدراسية</h2>
+        
+        <form onsubmit="addTask(event)" style="margin-bottom: 18px;">
+          <div class="form-row">
+            <input type="text" id="taskTitle" placeholder="اسم المهمة أو الواجب (مثال: حل تمارين الفصل الثالث)" required />
+            <select id="taskSubject" required>
+              <option value="">اختر المادة...</option>
+            </select>
+          </div>
+          <div class="form-row-3">
+            <select id="taskPriority">
+              <option value="high">أولوية عالية</option>
+              <option value="medium" selected>أولوية متوسطة</option>
+              <option value="low">أولوية منخفضة</option>
+            </select>
+            <input type="date" id="taskDate" />
+            <button type="submit" class="btn-primary">+ إضافة مهمة</button>
+          </div>
+        </form>
+
+        <div class="filter-tabs">
+          <button class="filter-btn active" onclick="setFilter('all', this)">الكل</button>
+          <button class="filter-btn" onclick="setFilter('pending', this)">قيد التنفيذ</button>
+          <button class="filter-btn" onclick="setFilter('done', this)">المنجزة</button>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+      </div>
+    </div>
+
+    <!-- Right Column: Timer & Subjects -->
+    <div>
+      <!-- Pomodoro Timer -->
+      <div class="card">
+        <h2>⏱️ مؤقت التركيز (بومودورو)</h2>
+        <div class="timer-box">
+          <div class="timer-modes">
+            <button class="filter-btn active" id="modeStudy" onclick="setTimerMode(25, 'study')">دراسة (25د)</button>
+            <button class="filter-btn" id="modeShort" onclick="setTimerMode(5, 'short')">راحة (5د)</button>
+            <button class="filter-btn" id="modeLong" onclick="setTimerMode(15, 'long')">راحة طويلة (15د)</button>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="btn-primary" id="startPauseBtn" onclick="toggleTimer()">ابدأ</button>
+            <button class="btn-outline" onclick="resetTimer()">إعادة ضبط</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subjects Manager -->
+      <div class="card">
+        <h2>📘 المواد الدراسية</h2>
+        <form onsubmit="addSubject(event)" style="display: flex; gap: 8px;">
+          <input type="text" id="subjectName" placeholder="اسم المادة (مثال: رياضيات)" required />
+          <input type="color" id="subjectColor" value="#4f46e5" style="width: 55px; padding: 3px; height: 42px; cursor: pointer;" title="لون المادة" />
+          <button type="submit" class="btn-primary">إضافة</button>
+        </form>
+        <div class="subjects-list" id="subjectsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Weekly Schedule -->
+  <div class="card">
+    <h2>📅 الجدول الدراسي الأسبوعي</h2>
+    <form onsubmit="addScheduleItem(event)" class="form-row-3" style="grid-template-columns: 1fr 1fr 1fr auto;">
+      <select id="schedDay" required>
+        <option value="السبت">السبت</option>
+        <option value="الأحد">الأحد</option>
+        <option value="الاثنين">الاثنين</option>
+        <option value="الثلاثاء">الثلاثاء</option>
+        <option value="الأربعاء">الأربعاء</option>
+        <option value="الخميس">الخميس</option>
+        <option value="الجمعة">الجمعة</option>
+      </select>
+      <select id="schedSubject" required>
+        <option value="">اختر المادة...</option>
+      </select>
+      <input type="text" id="schedTime" placeholder="الوقت (مثال: 4:00 - 5:30 م)" required />
+      <button type="submit" class="btn-primary">+ للجدول</button>
+    </form>
+
+    <div class="schedule-grid" id="scheduleGrid"></div>
+  </div>
+</div>
+
+<script>
+  // --- Data State (Stored Locally) ---
+  const STORAGE_KEY = 'my_study_organizer_v1';
+  const DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+
+  let appData = {
+    subjects: [
+      { id: 'sub1', name: 'رياضيات', color: '#4f46e5' },
+      { id: 'sub2', name: 'فيزياء', color: '#0ea5e9' },
+      { id: 'sub3', name: 'لغة إنجليزية', color: '#10b981' }
+    ],
+    tasks: [],
+    schedule: [],
+    pomodoros: 0
+  };
+
+  let currentFilter = 'all';
+
+  // --- Load & Save ---
+  function loadData() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        appData = JSON.parse(saved);
+      } catch (e) {
+        console.error('خطأ في قراءة البيانات المحفوظة', e);
+      }
+    }
+    renderAll();
+  }
+
+  function saveData() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    renderAll();
+  }
+
+  // --- Subjects ---
+  function addSubject(e) {
+    e.preventDefault();
+    const nameInput = document.getElementById('subjectName');
+    const colorInput = document.getElementById('subjectColor');
+    const name = nameInput.value.trim();
+    if (!name) return;
+
+    appData.subjects.push({
+      id: 'sub_' + Date.now(),
+      name: name,
+      color: colorInput.value
+    });
+
+    nameInput.value = '';
+    saveData();
+  }
+
+  function deleteSubject(id) {
+    if (!confirm('هل تريد حذف هذه المادة؟')) return;
+    appData.subjects = appData.subjects.filter(s => s.id !== id);
+    saveData();
+  }
+
+  function getSubject(id) {
+    return appData.subjects.find(s => s.id === id) || { name: 'عام', color: '#64748b' };
+  }
+
+  // --- Tasks ---
+  function addTask(e) {
+    e.preventDefault();
+    const title = document.getElementById('taskTitle').value.trim();
+    const subjectId = document.getElementById('taskSubject').value;
+    const priority = document.getElementById('taskPriority').value;
+    const date = document.getElementById('taskDate').value;
+
+    if (!title) return;
+
+    appData.tasks.unshift({
+      id: 'task_' + Date.now(),
+      title,
+      subjectId,
+      priority,
+      date,
+      done: false
+    });
+
+    document.getElementById('taskTitle').value = '';
+    document.getElementById('taskDate').value = '';
+    saveData();
+  }
+
+  function toggleTask(id) {
+    const task = appData.tasks.find(t => t.id === id);
+    if (task) {
+      task.done = !task.done;
+      saveData();
+    }
+  }
+
+  function deleteTask(id) {
+    appData.tasks = appData.tasks.filter(t => t.id !== id);
+    saveData();
+  }
+
+  function setFilter(filter, btn) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-tabs .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTasks();
+  }
+
+  // --- Schedule ---
+  function addScheduleItem(e) {
+    e.preventDefault();
+    const day = document.getElementById('schedDay').value;
+    const subjectId = document.getElementById('schedSubject').value;
+    const time = document.getElementById('schedTime').value.trim();
+
+    if (!subjectId || !time) return;
+
+    appData.schedule.push({
+      id: 'sch_' + Date.now(),
+      day,
+      subjectId,
+      time
+    });
+
+    document.getElementById('schedTime').value = '';
+    saveData();
+  }
+
+  function deleteScheduleItem(id) {
+    appData.schedule = appData.schedule.filter(item => item.id !== id);
+    saveData();
+  }
+
+  // --- Render Functions ---
+  function renderAll() {
+    renderStats();
+    renderSubjects();
+    renderSubjectSelects();
+    renderTasks();
+    renderSchedule();
+  }
+
+  function renderStats() {
+    const total = appData.tasks.length;
+    const done = appData.tasks.filter(t => t.done).length;
+    const pending = total - done;
+    const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+    document.getElementById('statPercent').textContent = percent + '%';
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('statPending').textContent = pending;
+    document.getElementById('statDone').textContent = done;
+    document.getElementById('statPomodoros').textContent = appData.pomodoros;
+  }
+
+  function renderSubjects() {
+    const container = document.getElementById('subjectsList');
+    if (appData.subjects.length === 0) {
+      container.innerHTML = '<div class="empty-msg">لا توجد مواد مضافة بعد.</div>';
+      return;
+    }
+    container.innerHTML = appData.subjects.map(sub => `
+      <div class="subject-chip" style="background: ${sub.color}">
+        <span>${escapeHtml(sub.name)}</span>
+        <button onclick="deleteSubject('${sub.id}')" title="حذف">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function renderSubjectSelects() {
+    const options = '<option value="">اختر المادة...</option>' +
+      appData.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+    document.getElementById('taskSubject').innerHTML = options;
+    document.getElementById('schedSubject').innerHTML = options;
+  }
+
+  function renderTasks() {
+    const list = document.getElementById('taskList');
+    let filtered = appData.tasks;
+    if (currentFilter === 'pending') filtered = appData.tasks.filter(t => !t.done);
+    if (currentFilter === 'done') filtered = appData.tasks.filter(t => t.done);
+
+    if (filtered.length === 0) {
+      list.innerHTML = '<div class="empty-msg">لا توجد مهام في هذه القائمة.</div>';
+      return;
+    }
+
+    const priorityLabels = {
+      high: { text: 'عالية', cls: 'priority-high' },
+      medium: { text: 'متوسطة', cls: 'priority-medium' },
+      low: { text: 'منخفضة', cls: 'priority-low' }
+    };
+
+    list.innerHTML = filtered.map(task => {
+      const sub = getSubject(task.subjectId);
+      const pri = priorityLabels[task.priority] || priorityLabels.medium;
+      return `
+        <div class="task-item ${task.done ? 'done' : ''}">
+          <div class="task-left">
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" />
+            <div>
+              <div class="task-title">${escapeHtml(task.title)}</div>
+              <div class="task-meta">
+                <span class="badge" style="background:${sub.color}">${escapeHtml(sub.name)}</span>
+                <span class="badge ${pri.cls}">${pri.text}</span>
+                ${task.date ? `<span>📅 ${task.date}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <button class="btn-danger-sm" onclick="deleteTask('${task.id}')">حذف</button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderSchedule() {
+    const grid = document.getElementById('scheduleGrid');
+    grid.innerHTML = DAYS.map(day => {
+      const items = appData.schedule.filter(i => i.day === day);
+      return `
+        <div class="day-col">
+          <h3>${day}</h3>
+          ${items.length === 0 ? '<div style="text-align:center;color:#94a3b8;font-size:0.8rem;">فارغ</div>' :
+            items.map(item => {
+              const sub = getSubject(item.subjectId);
+              return `
+                <div class="schedule-item" style="border-right-color: ${sub.color}">
+                  <div>
+                    <div style="font-weight:700;">${escapeHtml(sub.name)}</div>
+                    <div style="color:var(--muted);font-size:0.75rem;">${escapeHtml(item.time)}</div>
+                  </div>
+                  <button onclick="deleteScheduleItem('${item.id}')" style="background:none;color:#ef4444;padding:0 4px;font-size:0.8rem;">✕</button>
+                </div>
+              `;
+            }).join('')
+          }
+        </div>
+      `;
+    }).join('');
+  }
+
+  // --- Pomodoro Timer ---
+  let timerMinutes = 25;
+  let timeLeft = 25 * 60;
+  let timerInterval = null;
+  let currentMode = 'study';
+
+  function setTimerMode(mins, mode) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerMinutes = mins;
+    timeLeft = mins * 60;
+    currentMode = mode;
+
+    document.getElementById('startPauseBtn').textContent = 'ابدأ';
+    document.querySelectorAll('.timer-modes .filter-btn').forEach(b => b.classList.remove('active'));
+    if (mode === 'study') document.getElementById('modeStudy').classList.add('active');
+    if (mode === 'short') document.getElementById('modeShort').classList.add('active');
+    if (mode === 'long') document.getElementById('modeLong').classList.add('active');
+
+    updateTimerDisplay();
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById('startPauseBtn');
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = 'استئناف';
+    } else {
+      btn.textContent = 'إيقاف مؤقت';
+      timerInterval = setInterval(() => {
+        if (timeLeft > 0) {
+          timeLeft--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'ابدأ';
+          if (currentMode === 'study') {
+            appData.pomodoros++;
+            saveData();
+            alert('أحسنت! انتهت جلسة الدراسة، خذ استراحة قصيرة.');
+          } else {
+            alert('انتهت فترة الراحة! حان وقت العودة للدراسة.');
+          }
+          resetTimer();
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timeLeft = timerMinutes * 60;
+    document.getElementById('startPauseBtn').textContent = 'ابدأ';
+    updateTimerDisplay();
+  }
+
+  function updateTimerDisplay() {
+    const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const s = (timeLeft % 60).toString().padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
+
+  // --- Backup: Export & Import ---
+  function exportData() {
+    const dataStr = JSON.stringify(appData, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `study-backup-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported.subjects && imported.tasks && imported.schedule) {
+          appData = imported;
+          saveData();
+          alert('تم استعادة بياناتك بنجاح!');
+        } else {
+          alert('ملف النسخة الاحتياطية غير صالح.');
+        }
+      } catch {
+        alert('حدث خطأ أثناء قراءة الملف.');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  // Security helper
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Initialize
+  loadData();
+</script>
+
+</body>
+</html>
